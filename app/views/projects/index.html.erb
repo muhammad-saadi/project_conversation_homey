@@ -1,0 +1,39 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Projects</h1>
+  <% if current_user.manager? %>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newProjectModal">
+      New Project
+    </button>
+  <% end %>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% @projects.each do |project| %>
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title"><%= project.title %></h5>
+            <%= status_badge(project.status) %>
+          </div>
+          <p class="card-text text-muted small mt-2">
+            Created by <%= project.manager.email %> <%= time_ago_in_words(project.created_at) %> ago
+          </p>
+        </div>
+        <div class="card-footer bg-white border-top-0">
+          <%= link_to 'View', project, class: 'btn btn-sm btn-outline-primary' %>
+          <button type="button" class="btn btn-sm btn-outline-secondary" 
+                  data-bs-toggle="modal" data-bs-target="#editProjectModal<%= project.id %>">
+            Edit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <%= render 'edit_project_modal', project: project %>
+  <% end %>
+</div>
+
+<% if current_user.manager? %>
+  <%= render 'new_project_modal' %>
+<% end %>

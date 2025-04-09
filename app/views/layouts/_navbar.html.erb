@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark mb-4" style="background-color: #8a63d2;">
+  <div class="container-fluid">
+    <%= link_to 'Project Conversations', root_path, class: 'navbar-brand' %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to 'Projects', projects_path, class: "nav-link #{'active' if current_page?(projects_path)}" %>
+        </li>
+      </ul>
+      <div class="d-flex">
+        <% if user_signed_in? %>
+          <span class="navbar-text me-3">
+            Logged in as <strong><%= current_user.email %></strong>
+          </span>
+          <%= link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'btn btn-outline-light' %>
+        <% else %>
+          <%= link_to 'Sign in', new_user_session_path, class: 'btn btn-outline-light me-2' %>
+          <%= link_to 'Sign up', new_user_registration_path, class: 'btn btn-light' %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
