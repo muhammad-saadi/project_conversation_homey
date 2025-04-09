@@ -22,10 +22,11 @@
         </div>
         <div class="card-footer bg-white border-top-0">
           <%= link_to 'View', project, class: 'btn btn-sm btn-outline-primary' %>
-          <button type="button" class="btn btn-sm btn-outline-secondary" 
-                  data-bs-toggle="modal" data-bs-target="#editProjectModal<%= project.id %>">
-            Edit
-          </button>
+          <% if current_user.manager? %>
+            <button type="button" class="btn btn-sm btn-outline-secondary" 
+                    data-bs-toggle="modal" data-bs-target="#editProjectModal<%= project.id %>">
+              Edit
+          <% end %>
         </div>
       </div>
     </div>

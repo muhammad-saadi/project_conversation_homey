@@ -62,10 +62,12 @@
                   </div>
                   <div class="d-flex">
                     <%= status_badge(ticket.status) %>
-                    <button type="button" class="btn btn-sm btn-outline-secondary ms-2" 
-                            data-bs-toggle="modal" data-bs-target="#editTicketModal<%= ticket.id %>">
-                      Edit
-                    </button>
+                    <% if current_user.manager? %>
+                      <button type="button" class="btn btn-sm btn-outline-secondary ms-2" 
+                              data-bs-toggle="modal" data-bs-target="#editTicketModal<%= ticket.id %>">
+                        Edit
+                      </button>
+                    <% end %>
                   </div>
                 </div>
               </div>
@@ -137,7 +139,7 @@
               <div class="timeline-item-marker">
                 <div class="timeline-item-marker-indicator bg-<%= item.is_a?(Comment) ? 'primary' : 'success' %>"></div>
               </div>
-              <div class="timeline-item-content">
+              <div class="timeline-item-content">r
                 <div class="d-flex justify-content-between">
                   <strong><%= item.user.email %></strong>
                   <small class="text-muted"><%= time_ago_in_words(item.created_at) %> ago</small>
